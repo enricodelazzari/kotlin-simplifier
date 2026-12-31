@@ -1,0 +1,14 @@
+{
+  "name": "kotlin-simplifier",
+  "description": "Agents and skills for Kotlin mobile and desktop development",
+  "owner": {
+    "name": "enricodelazzari"
+  },
+  "plugins": [
+    {
+      "name": "kotlin",
+      "source": "./kotlin",
+      "description": "Guidelines and a code simplifier for Kotlin, Compose and Kotlin Multiplatform apps"
+    }
+  ]
+}

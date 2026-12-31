@@ -1,0 +1,10 @@
+{
+  "name": "kotlin",
+  "version": "0.1.0",
+  "description": "Guidelines and a code simplifier for Kotlin, Compose and Kotlin Multiplatform apps",
+  "author": {
+    "name": "enricodelazzari"
+  },
+  "repository": "https://github.com/enricodelazzari/kotlin-simplifier",
+  "keywords": ["kotlin", "compose", "android", "desktop", "multiplatform"]
+}
