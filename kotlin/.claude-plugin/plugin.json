@@ -6,5 +6,6 @@
     "name": "enricodelazzari"
   },
   "repository": "https://github.com/enricodelazzari/kotlin-simplifier",
+  "license": "MIT",
   "keywords": ["kotlin", "compose", "android", "desktop", "multiplatform"]
 }

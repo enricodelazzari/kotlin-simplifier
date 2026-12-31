@@ -63,3 +63,7 @@ kotlin/
 claude plugin validate . && claude plugin validate ./kotlin
 claude --plugin-dir ./kotlin
 ```
+
+## Licenza
+
+[MIT](LICENSE)
