@@ -37,6 +37,59 @@ The agent:
 - compiles and runs the tests before and after
 - does not commit
 
+## Example
+
+An actual run of the agent on a small test project. Before:
+
+```kotlin
+suspend fun load(id: String) {
+    try {
+        val user = api.load(id)
+        if (user != null) {
+            if (user.address != null) {
+                if (user.address.city != null) {
+                    _state.value = _state.value.copy(status = Status.READY, label = user.name + " - " + user.address.city)
+                } else {
+                    _state.value = _state.value.copy(status = Status.READY, label = user.name + "")
+                }
+            } else {
+                _state.value = _state.value.copy(status = Status.READY, label = user.name + "")
+            }
+        } else {
+            _state.value = _state.value.copy(status = Status.FAILED, error = "not found")
+        }
+    } catch (e: Exception) {
+        _state.value = _state.value.copy(status = Status.FAILED, error = e.message)
+    }
+}
+```
+
+After:
+
+```kotlin
+suspend fun load(id: String) {
+    try {
+        val user = api.load(id)
+        if (user == null) {
+            _state.value = _state.value.copy(status = Status.FAILED, error = "not found")
+            return
+        }
+        val city = user.address?.city
+        val label = if (city != null) "${user.name} - $city" else "${user.name}"
+        _state.value = _state.value.copy(status = Status.READY, label = label)
+    } catch (e: Exception) {
+        _state.value = _state.value.copy(status = Status.FAILED, error = e.message)
+    }
+}
+```
+
+It left these problems in place and reported them, because fixing them would change behavior:
+
+- `catch (e: Exception)` also catches `CancellationException`, so a cancelled load ends up as `FAILED`
+- when `user.name` is null, the label is the text `"null"`
+- `error` is not cleared when a load succeeds after a failed one
+- `_state.value = _state.value.copy(...)` can lose concurrent updates
+
 ## Adapting it to your project
 
 Your project's conventions take precedence over the plugin's. Write them in your app's `CLAUDE.md`, for example:
