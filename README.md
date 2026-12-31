@@ -1,69 +1,69 @@
 # Kotlin Simplifier
 
-Plugin per [Claude Code](https://code.claude.com/docs/en/plugins) che migliora il codice Kotlin scritto con l'AI, per app mobile e desktop (Android, Compose, Compose Desktop, Kotlin Multiplatform).
+A [Claude Code](https://code.claude.com/docs/en/plugins) plugin that improves AI-written Kotlin for mobile and desktop apps (Android, Compose, Compose Desktop, Kotlin Multiplatform).
 
-È ispirato all'approccio di Laravel, che agisce in due momenti:
+It is inspired by Laravel's approach, which works at two moments:
 
-| Momento | Laravel | Qui |
+| Moment | Laravel | Here |
 | --- | --- | --- |
-| Mentre l'AI scrive | linee guida di [Boost](https://github.com/laravel/boost) | skill `kotlin-guidelines` |
-| Dopo che ha scritto | agente [`laravel-simplifier`](https://github.com/laravel/agent-skills) | agente `kotlin-simplifier` |
+| While the AI writes | [Boost](https://github.com/laravel/boost) guidelines | `kotlin-guidelines` skill |
+| After it has written | [`laravel-simplifier`](https://github.com/laravel/agent-skills) agent | `kotlin-simplifier` agent |
 
-## Installazione
+## Installation
 
 ```
 /plugin marketplace add enricodelazzari/kotlin-simplifier
 /plugin install kotlin@kotlin-simplifier
 ```
 
-## Uso
+## Usage
 
-La skill si attiva quando Claude lavora su file `.kt`. Per ripulire il codice appena scritto:
-
-```
-> Usa l'agente kotlin-simplifier sulle modifiche recenti
-```
-
-oppure, su file precisi:
+The skill activates when Claude works on `.kt` files. To clean up code that was just written:
 
 ```
-> Usa l'agente kotlin-simplifier su ProfileViewModel.kt
+> Use the kotlin-simplifier agent on the recent changes
 ```
 
-L'agente:
+or, for specific files:
 
-- lavora solo sul codice modificato di recente, se non gli indichi altro
-- non cambia il comportamento: i bug che trova li segnala, non li corregge
-- compila ed esegue i test prima e dopo
-- non fa commit
+```
+> Use the kotlin-simplifier agent on ProfileViewModel.kt
+```
 
-## Adattarlo al progetto
+The agent:
 
-Le convenzioni del progetto hanno la precedenza su quelle del plugin. Scrivile nel `CLAUDE.md` della tua app, per esempio:
+- works only on recently modified code, unless you tell it otherwise
+- does not change behavior: it reports the bugs it finds instead of fixing them
+- compiles and runs the tests before and after
+- does not commit
+
+## Adapting it to your project
+
+Your project's conventions take precedence over the plugin's. Write them in your app's `CLAUDE.md`, for example:
 
 ```markdown
-- DI con Koin, niente Hilt
-- Ogni schermata ha `XxxScreen`, `XxxContent` e `XxxViewModel`
-- Test: `./gradlew :shared:jvmTest`
+- DI with Koin, no Hilt
+- Every screen has an `XxxScreen`, an `XxxContent` and an `XxxViewModel`
+- Tests: `./gradlew :shared:jvmTest`
 ```
 
-## Struttura
+## Structure
 
 ```
 kotlin/
-├── agents/kotlin-simplifier.md        # come semplificare
+├── agents/kotlin-simplifier.md        # how to simplify
 └── skills/kotlin-guidelines/
-    ├── SKILL.md                       # regole generali e modifiche insidiose
-    └── references/                    # Compose, coroutine, multiplatform
+    ├── SKILL.md                       # general rules and behavior traps
+    └── references/                    # Compose, coroutines, multiplatform
 ```
 
-## Sviluppo
+## Development
 
 ```sh
 claude plugin validate . && claude plugin validate ./kotlin
 claude --plugin-dir ./kotlin
 ```
 
-## Licenza
+## License
 
 [MIT](LICENSE)
