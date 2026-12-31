@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org). Each release raises `version` in `kotlin/.claude-plugin/plugin.json`: without that, existing users do not receive the update.
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-12-31
 
 ### Added
 
